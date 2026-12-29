@@ -16,6 +16,7 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    if: github.repository == '54875644/Home-Vue'
     steps:
       - name: Checkout
         uses: actions/checkout@v4

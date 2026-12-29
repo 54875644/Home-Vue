@@ -1,8 +1,8 @@
 {
-  "title": "54875644 - 个人主页",
-  "keywords": "54875644,个人主页,Home-Vue",
-  "description": "54875644的个人主页",
-  "userName": "54875644",
+  "title": "月绒溪 - 个人主页",
+  "keywords": "月绒溪,个人主页,Home-Vue",
+  "description": "月绒溪的个人主页",
+  "userName": "月绒溪",
   "profileImage": "https://api.54875644.xyz/main/png/home-vue/a.png",
   "email": "admin@54875644.xyz",
   "icp": "",
@@ -22,5 +22,7 @@
       "hoverColor": "#e78b0a"
     }
   ],
-  "favicon": "https://api.54875644.xyz/main/png/home-vue/a.png"
+  "favicon": "https://api.54875644.xyz/main/png/home-vue/a.png",
+  "footerName": "54875644",
+  "footerYear": "2026"
 }

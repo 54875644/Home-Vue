@@ -18,6 +18,8 @@ const env = {
   VITE_KEYWORDS: profile.keywords,
   VITE_DESCRIPTION: profile.description,
   VITE_APP_USER_NAME: profile.userName,
+  VITE_APP_FOOTER_NAME: profile.footerName ?? profile.userName,
+  VITE_APP_FOOTER_YEAR: profile.footerYear ?? '2026',
   VITE_APP_PROFILE_IMAGE_URL: profile.profileImage,
   VITE_FAVICON: profile.favicon ?? profile.profileImage,
   VITE_APP_ICP_NUMBER: profile.icp ?? '',

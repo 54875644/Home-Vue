@@ -1,0 +1,25 @@
+{
+  "title": "月绒溪 - 个人主页",
+  "keywords": "月绒溪,个人主页,Home-Vue",
+  "description": "月绒溪的个人主页",
+  "userName": "月绒溪",
+  "profileImage": "/avatar.svg",
+  "email": "admin@54875644.xyz",
+  "icp": "",
+  "police": "",
+  "site": [
+    {
+      "name": "个人主页",
+      "url": "https://54875644.xyz",
+      "icon": "fa fa-home"
+    }
+  ],
+  "links": [
+    {
+      "type": "Email",
+      "icon": "fas fa-envelope",
+      "url": "mailto:admin@54875644.xyz",
+      "hoverColor": "#e78b0a"
+    }
+  ]
+}

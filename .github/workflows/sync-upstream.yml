@@ -1,0 +1,91 @@
+name: Sync upstream
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Merge upstream
+        id: merge
+        run: |
+          git remote add upstream https://github.com/JLinMr/Home-Vue.git 2>/dev/null || true
+          git fetch --no-tags upstream main
+          echo "upstream_sha=$(git rev-parse --short upstream/main)" >> "$GITHUB_OUTPUT"
+          if git merge-base --is-ancestor upstream/main HEAD; then
+            echo "Upstream is already merged."
+            echo "state=current" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if git merge --no-edit upstream/main; then
+            echo "state=merged" >> "$GITHUB_OUTPUT"
+            git push origin HEAD:main
+          else
+            git merge --abort
+            echo "state=conflict" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+
+      - name: Report sync conflict
+        if: failure() && steps.merge.outputs.state == 'conflict'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = '上游同步冲突，需要手动处理';
+            const sha = '${{ steps.merge.outputs.upstream_sha }}';
+            const body = [
+              `自动合并 \`JLinMr/Home-Vue@${sha}\` 时发生冲突，已停止，没有覆盖自定义内容。`,
+              '',
+              '手动处理：',
+              '```bash',
+              'git fetch https://github.com/JLinMr/Home-Vue.git main',
+              'git merge FETCH_HEAD',
+              '# 解决冲突后提交并 push',
+              '```',
+              '',
+              '处理完成后关闭本 issue。'
+            ].join('\n');
+            const issues = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              per_page: 100
+            });
+            const existing = issues.data.find(i => i.title === title);
+            if (existing) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body
+              });
+            }

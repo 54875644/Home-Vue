@@ -19,6 +19,7 @@ const env = {
   VITE_DESCRIPTION: profile.description,
   VITE_APP_USER_NAME: profile.userName,
   VITE_APP_PROFILE_IMAGE_URL: profile.profileImage,
+  VITE_FAVICON: profile.favicon ?? profile.profileImage,
   VITE_APP_ICP_NUMBER: profile.icp ?? '',
   VITE_APP_POLICE_NUMBER: profile.police ?? '',
   // Do not send this site's traffic to the upstream project's Umami instance.

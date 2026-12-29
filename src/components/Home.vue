@@ -62,8 +62,13 @@ const contacts = ref(contactsData);
 const showQR = ref(false);
 const showAbout = ref(false);
 const qrCodeSrc = ref('');
-const profileImage = ref(import.meta.env.VITE_APP_PROFILE_IMAGE_URL);
-const userName = ref(import.meta.env.VITE_APP_USER_NAME);
+const isIdMode = new URLSearchParams(window.location.search).has('54875644');
+const profileImage = ref(
+  (isIdMode && import.meta.env.VITE_APP_ALT_PROFILE_IMAGE_URL) || import.meta.env.VITE_APP_PROFILE_IMAGE_URL
+);
+const userName = ref(
+  (isIdMode && import.meta.env.VITE_APP_ALT_NAME) || import.meta.env.VITE_APP_USER_NAME
+);
 const descriptionElement = ref(null);
 
 const predefinedDescriptions = [

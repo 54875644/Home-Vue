@@ -14,9 +14,15 @@
 import { ref, onMounted } from 'vue';
 import Home from './components/Home.vue';
 
-const footerName = ref(import.meta.env.VITE_APP_FOOTER_NAME || import.meta.env.VITE_APP_USER_NAME);
-const footerLink = 'https://54875644.xyz/?54875644';
 const isIdMode = new URLSearchParams(window.location.search).has('54875644');
+const footerName = ref(
+  isIdMode
+    ? (import.meta.env.VITE_APP_ALT_FOOTER_NAME || import.meta.env.VITE_APP_USER_NAME)
+    : (import.meta.env.VITE_APP_FOOTER_NAME || import.meta.env.VITE_APP_USER_NAME)
+);
+const footerLink = isIdMode
+  ? (import.meta.env.VITE_APP_ALT_FOOTER_LINK || 'https://54875644.xyz')
+  : (import.meta.env.VITE_APP_FOOTER_LINK || 'https://54875644.xyz/?54875644');
 const footerYear = ref(import.meta.env.VITE_APP_FOOTER_YEAR || '2026');
 const icpNumber = ref(import.meta.env.VITE_APP_ICP_NUMBER);
 const policenumber = ref(import.meta.env.VITE_APP_POLICE_NUMBER);

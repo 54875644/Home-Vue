@@ -20,7 +20,7 @@ const env = {
   VITE_APP_USER_NAME: profile.userName,
   VITE_APP_FOOTER_NAME: profile.footerName ?? profile.userName,
   VITE_APP_FOOTER_YEAR: profile.footerYear ?? '2026',
-  VITE_APP_FOOTER_LINK: profile.footerLink ?? 'https://54875644.xyz/?54875644',
+  VITE_APP_FOOTER_LINK: profile.footerLink ?? 'https://54875644.xyz/?月绒溪',
   VITE_APP_ALT_NAME: profile.altName ?? '',
   VITE_APP_ALT_PROFILE_IMAGE_URL: profile.altProfileImage ?? '',
   VITE_APP_ALT_FAVICON: profile.altFavicon ?? '',

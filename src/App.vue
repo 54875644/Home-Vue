@@ -14,21 +14,21 @@
 import { ref, onMounted } from 'vue';
 import Home from './components/Home.vue';
 
-const isIdMode = new URLSearchParams(window.location.search).has('54875644');
+const isMonthMode = new URLSearchParams(window.location.search).has('月绒溪');
 const footerName = ref(
-  isIdMode
+  isMonthMode
     ? (import.meta.env.VITE_APP_ALT_FOOTER_NAME || import.meta.env.VITE_APP_USER_NAME)
     : (import.meta.env.VITE_APP_FOOTER_NAME || import.meta.env.VITE_APP_USER_NAME)
 );
-const footerLink = isIdMode
+const footerLink = isMonthMode
   ? (import.meta.env.VITE_APP_ALT_FOOTER_LINK || 'https://54875644.xyz')
-  : (import.meta.env.VITE_APP_FOOTER_LINK || 'https://54875644.xyz/?54875644');
+  : (import.meta.env.VITE_APP_FOOTER_LINK || 'https://54875644.xyz/?月绒溪');
 const footerYear = ref(import.meta.env.VITE_APP_FOOTER_YEAR || '2026');
 const icpNumber = ref(import.meta.env.VITE_APP_ICP_NUMBER);
 const policenumber = ref(import.meta.env.VITE_APP_POLICE_NUMBER);
 
 onMounted(() => {
-  if (!isIdMode) return;
+  if (!isMonthMode) return;
   const title = import.meta.env.VITE_APP_ALT_TITLE;
   if (title) document.title = title;
   const description = import.meta.env.VITE_APP_ALT_DESCRIPTION;

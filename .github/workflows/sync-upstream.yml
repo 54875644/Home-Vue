@@ -40,7 +40,18 @@ jobs:
             echo "state=current" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          BASE_SHA=$(git rev-parse HEAD)
           if git merge --no-edit upstream/main; then
+            CHANGED=$(git diff --name-only "$BASE_SHA" HEAD)
+            echo "Changed files:"
+            echo "$CHANGED"
+            # 保护自定义 UI 与构建层，避免上游“无冲突覆盖”后破坏双模式/同页跳转。
+            if echo "$CHANGED" | grep -qE '^(custom/|scripts/|src/App\.vue$|src/components/Home\.vue$|src/components/Website\.vue$)'; then
+              echo "Protected custom files changed by upstream; rolling back."
+              git reset --hard "$BASE_SHA"
+              echo "state=conflict" >> "$GITHUB_OUTPUT"
+              exit 1
+            fi
             echo "state=merged" >> "$GITHUB_OUTPUT"
             git push origin HEAD:main
           else
@@ -57,7 +68,9 @@ jobs:
             const title = '上游同步冲突，需要手动处理';
             const sha = '${{ steps.merge.outputs.upstream_sha }}';
             const body = [
-              `自动合并 \`JLinMr/Home-Vue@${sha}\` 时发生冲突，已停止，没有覆盖自定义内容。`,
+              `自动合并 \`JLinMr/Home-Vue@${sha}\` 时发生冲突，或合并结果改动了受保护的自定义文件；已停止，没有覆盖自定义内容。`,
+              '',
+              '受保护路径：`custom/`、`scripts/`、`src/App.vue`、`src/components/Home.vue`、`src/components/Website.vue`。',
               '',
               '手动处理：',
               '```bash',

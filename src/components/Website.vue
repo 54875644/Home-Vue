@@ -4,7 +4,7 @@
       <div class="swiper-wrapper">
         <div v-for="(siteChunk, index) in chunkedSites" :key="index" class="swiper-slide">
           <div class="site-grid">
-            <div v-for="(site, i) in siteChunk" :key="i" class="site-box" @click="openLink(site.url)">
+            <div v-for="(site, i) in siteChunk" :key="i" class="site-box" @click="openLink(site.url, site.target)">
               <div class="site-content">
                 <i :class="site.icon" aria-hidden="true"></i>
                 <span class="site-name">{{ site.name }}</span>
@@ -31,8 +31,13 @@ const chunkedSites = ref(siteData.reduce((acc, site, index) => {
   return acc;
 }, []));
 
-const openLink = (url) => {
-  if (url) window.open(url, '_blank');
+const openLink = (url, target = '_blank') => {
+  if (!url) return;
+  if (target === '_self') {
+    window.location.href = url;
+  } else {
+    window.open(url, '_blank');
+  }
 };
 
 onMounted(() => {

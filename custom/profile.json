@@ -11,7 +11,8 @@
     {
       "name": "个人主页",
       "url": "https://54875644.xyz",
-      "icon": "fa fa-home"
+      "icon": "fa fa-home",
+      "target": "_self"
     }
   ],
   "links": [
